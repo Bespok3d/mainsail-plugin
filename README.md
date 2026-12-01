@@ -31,9 +31,13 @@ printer-side adapter realizes it.
 ## Rebuilding Mainsail
 
 `mainsail/files/html` is switchboard's build of the Mainsail release pinned in `mainsail/VERSION`. To
-move a pin, change `VERSION`, run `scripts/build-ui.sh` and commit the result. The build needs git,
-Node.js and npm. The gate checks `files/html/.switchboard-build` against `VERSION` and the built
-files, so a pin moved without a rebuild, or a built file edited by hand, fails it.
+move a pin, change `VERSION`, run `scripts/build-ui.sh` and commit the result. The build uses a local
+switchboard checkout (https://git.unlucio.com/unlucio/Bespok3d_witchboard.git), at `../../switchboard`
+from this repo's root or at `SWITCHBOARD_DIR`, and never downloads it. The checkout must sit on the
+commit `VERSION` pins, tagged with the pinned version, with no local change in the files the build
+reads. The build replaces `dist/mainsail` in that checkout. It needs git, Node.js and npm. The gate
+checks `files/html/.switchboard-build` against `VERSION` and the built files, so a pin moved without a
+rebuild, or a built file edited by hand, fails it.
 
 ## Build locally
 
