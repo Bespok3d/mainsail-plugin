@@ -33,10 +33,9 @@ manifest_origin_check "$REPO_ROOT"
 workflow_pinning_check "$REPO_ROOT"
 em_dash_check "$REPO_ROOT"
 shellcheck_repo "$REPO_ROOT"
-# The vendored bundle is upstream's build plus this plugin's own patches. Re-vendoring wipes the
-# tree, so the gate proves every patch is still in it.
-run_check "Bespok3d patches in the Mainsail bundle" \
-    "$REPO_ROOT/mainsail/scripts/patch-mainsail.sh" --verify
+# The committed Mainsail is switchboard's build of the pins in mainsail/VERSION, untouched since.
+run_check "Mainsail matches its build stamp" \
+    bash "$REPO_ROOT/scripts/check-build-stamp.sh"
 
 # Mainsail serves its own nginx site, so it must include the directory where every other plugin
 # drops its web location. Without the line, a printer running Mainsail on port 80 answers the
@@ -57,21 +56,5 @@ run_check "plugin endpoints" \
 # Mainsail, so the start script is run against a fake nginx tree in both site shapes.
 run_check "port rule" \
     bash "$REPO_ROOT/scripts/test-port-rule.sh" "$mainsail_dir"
-# AFC Lite refuses a hand-typed weight, so a lane with no Spoolman spool must not be offered a
-# weight box: everything a user could type in it comes back as an error.
-run_check "lane weight box" \
-    bash "$REPO_ROOT/scripts/test-weight-box.sh" "$mainsail_dir"
-# The spool bar under each lane, as the user meets it: the strip's arrow and what adding a spool
-# says back when Spoolman cannot know its weight.
-run_check "lane toolbar" \
-    bash "$REPO_ROOT/scripts/test-lane-toolbar.sh" "$mainsail_dir"
-# A spool added in Spoolman has to show in the picker without reloading the page, and the lane's
-# spool button must not read Spoolman a second time.
-run_check "spool picker refresh" \
-    bash "$REPO_ROOT/scripts/test-spool-picker-refresh.sh" "$mainsail_dir"
-# A dual, tri colour or gradient spool is drawn in all its colours, taking whichever of Spoolman and
-# the lane's tag names more of them, and a one colour spool looks exactly as upstream draws it.
-run_check "multi colour spools" \
-    node "$REPO_ROOT/scripts/test-spool-colours.mjs" "$mainsail_dir"
 
 gate_summary || exit 1

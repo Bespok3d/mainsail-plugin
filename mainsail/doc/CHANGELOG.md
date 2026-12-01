@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0-pre
+
+- Mainsail is now built from its source with switchboard in it, so other Bespok3d plugins can add
+  snap-ins to it. They are listed under Settings > Snap-ins, where each one can be turned off.
+- Mainsail asks the printer for its real settings every time. Before, a second browser opening
+  Mainsail could miss the Extruder panel or wait on its loading screen for good.
+- The Bespok3d changes the earlier versions carried (the AFC dialogs and lane bar, the spool bars,
+  multi colour spools, hiding unused tool buttons) are not in this version. They come back as
+  snap-ins in coming versions.
+
 ## 0.1.10
 
 - Mainsail itself is now 2.19.0, up from 2.18.0. It adds the AFC log to the log files panel, faster

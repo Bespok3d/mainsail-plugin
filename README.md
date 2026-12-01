@@ -17,14 +17,23 @@ A solo Bespok3d plugin repo: it ships one plugin (`mainsail`) and publishes a si
 mainsail-plugin/
   mainsail/                  # the plugin; its dir name is the manifest .name
     manifest.json
-    files/              # payload the daemon places on the printer
+    VERSION             # the Mainsail release and the switchboard release it is built with
+    files/              # payload the daemon places on the printer (the built Mainsail, committed)
     doc/README.md       # rendered in-app; not deployed
+  scripts/build-ui.sh   # rebuilds files/html from the pins in VERSION, with its build stamp
   .github/workflows/release.yml
   dist/                 # build output (gitignored)
 ```
 
 The plugin declares WHAT (destination classes + restart hooks), never paths or raw commands; the
 printer-side adapter realizes it.
+
+## Rebuilding Mainsail
+
+`mainsail/files/html` is switchboard's build of the Mainsail release pinned in `mainsail/VERSION`. To
+move a pin, change `VERSION`, run `scripts/build-ui.sh` and commit the result. The build needs git,
+Node.js and npm. The gate checks `files/html/.switchboard-build` against `VERSION` and the built
+files, so a pin moved without a rebuild, or a built file edited by hand, fails it.
 
 ## Build locally
 

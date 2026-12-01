@@ -1,22 +1,25 @@
 {
   "name": "mainsail",
   "title": "Mainsail",
-  "version": "0.1.10",
+  "version": "0.2.0-pre",
   "sw_version": "2.19.0",
   "author": "bespoked",
-  "description": "Installs Mainsail v2.19.0 as a second web frontend. Runs on port 81 by default so Fluidd stays on port 80. Set port 80 to make Mainsail primary; Fluidd shifts to 81 automatically.",
+  "description": "Installs Mainsail v2.19.0, built with switchboard so other Bespok3d plugins can add snap-ins to it, as a second web frontend. Runs on port 81 by default so Fluidd stays on port 80. Set port 80 to make Mainsail primary; Fluidd shifts to 81 automatically.",
   "tagline": "Mainsail web interface alongside Fluidd, on your chosen port.",
   "category": "ui",
   "channel": "stable",
   "printer_specific": true,
   "changelog": "doc/CHANGELOG.md",
   "published_at": "2026-01-10",
-  "updated_at": "2026-11-09",
+  "updated_at": "2026-12-01",
   "source": "https://github.com/Bespok3d/mainsail-plugin",
   "publisher": "PLACEHOLDER",
   "provides": [
     {
       "service": "mainsail-ui"
+    },
+    {
+      "service": "switchboard"
     }
   ],
   "require": [],
@@ -33,7 +36,7 @@
       },
       {
         "name": "MAINSAIL_HIDE_VIRTUAL_TOOLS",
-        "description": "Leave the tool buttons the printer has no lane for out of the Extruder panel: on or off.",
+        "description": "Kept for the coming tool button snap-in; it changes nothing in this version: on or off.",
         "required": false,
         "default": "off"
       }
@@ -58,13 +61,14 @@
         "on"
       ],
       "default": "off",
-      "hint": "Off by default. On, the Extruder panel shows one button per lane the printer actually has, instead of all 32 the firmware keeps room for and the saved copy the printer keeps of each. The tools are still there and a macro can still call them. Reload the page after changing this.",
+      "hint": "Kept for the coming tool button snap-in; it changes nothing in this version.",
       "userEditable": true,
       "scope": "printer"
     }
   ],
   "permissions": [
     "nginx.server",
+    "web-location",
     "restart"
   ],
   "install": {
@@ -76,17 +80,21 @@
       }
     ],
     "patches": [],
-    "templates": [
-      {
-        "from": "files/b3d-tool-buttons.js.tmpl",
-        "to": "files/html/b3d-tool-buttons.js"
-      }
-    ],
+    "templates": [],
     "start": [
       "sh $BESPOK3D_PLUGINS/mainsail/files/etc/init.d/s90mainsail start $MAINSAIL_PORT"
     ],
     "restart": [
-      "klipper"
+      "klipper",
+      "web"
+    ],
+    "place": [
+      {
+        "class": "web-location",
+        "src": "files/etc/nginx/locations/mainsail-ui-modules.conf.tmpl",
+        "name": "mainsail-ui-modules.conf",
+        "render": true
+      }
     ]
   },
   "stop": [
@@ -101,5 +109,5 @@
   "conflict_resolutions": [],
   "files": [],
   "license": "https://github.com/Bespok3d/mainsail-plugin/blob/main/mainsail/doc/LICENSE",
-  "attributions": "# Attributions - mainsail\n\n**Plugin author:** the mainsail-crew, packaged by Bespok3d\n\nInstalls the Mainsail web interface.\n\n| Upstream project | Author | Licence | Needed at runtime | Code ships in this package |\n| --- | --- | --- | --- | --- |\n| Mainsail | the mainsail-crew | GPL-3.0 | yes | yes |\n\nThe released Mainsail web bundle is shipped verbatim inside this plugin (currently v2.19.0).\nUpstream: https://github.com/mainsail-crew/mainsail\n\nThe U1 packaging approach follows the Extended Firmware overlay `63-app-mainsail` (paxx12), GPL-3.0.\n"
+  "attributions": "# Attributions - mainsail\n\n**Plugin author:** the mainsail-crew, packaged by Bespok3d\n\nInstalls the Mainsail web interface.\n\n| Upstream project | Author | Licence | Needed at runtime | Code ships in this package |\n| --- | --- | --- | --- | --- |\n| Mainsail | the mainsail-crew | GPL-3.0 | yes | yes |\n| switchboard | unlucio and the Bespok3d contributors | GPL-3.0 | yes | yes |\n\nThe Mainsail release (currently v2.19.0) is built from its source with switchboard added, and that\nbuild ships inside this plugin. Upstream: https://github.com/mainsail-crew/mainsail\n\nThe U1 packaging approach follows the Extended Firmware overlay `63-app-mainsail` (paxx12), GPL-3.0.\n"
 }
