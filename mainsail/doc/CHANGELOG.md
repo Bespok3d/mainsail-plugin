@@ -6,9 +6,13 @@
   snap-ins to it. They are listed under Settings > Snap-ins, where each one can be turned off.
 - Mainsail asks the printer for its real settings every time. Before, a second browser opening
   Mainsail could miss the Extruder panel or wait on its loading screen for good.
-- The Bespok3d changes the earlier versions carried (the AFC dialogs and lane bar, the spool bars,
-  multi colour spools, hiding unused tool buttons) are not in this version. They come back as
-  snap-ins in coming versions.
+- Hiding unused tool buttons is back, as this plugin's own snap-in. With the setting on, the
+  Extruder panel shows one button per lane the printer actually has.
+- The Spoolman buttons in the AFC unit header and the lane weight box rule now come from the
+  Spoolman helper plugin. The spool picker still lists what Spoolman has now: Mainsail's own picker
+  reads Spoolman again each time it opens.
+- The other Bespok3d changes the earlier versions carried (the lane bar, the spool bars, multi
+  colour spools) are not in this version. They come back as snap-ins in coming versions.
 
 ## 0.1.10
 

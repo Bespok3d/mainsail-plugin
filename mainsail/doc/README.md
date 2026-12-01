@@ -14,14 +14,17 @@ alongside Fluidd, on a port you choose.
   **Settings > Snap-ins**, where each one can be turned off.
 
 This version is built with switchboard, the piece that loads snap-ins. The Bespok3d changes the
-earlier versions carried (the AFC dialogs and lane bar, the spool bars, multi colour spools, the tool
-button rule) are not in it; they come back as snap-ins in coming versions.
+earlier versions carried come back as snap-ins. This plugin's own snap-in hides the unused tool
+buttons; the Spoolman helper plugin brings the Spoolman buttons and the lane weight box rule.
+Mainsail's own spool picker reads Spoolman again each time it opens, so it needs no snap-in. The
+lane bar, the spool bars and multi colour spools come back in coming versions.
 
 ## Configuration
 
 - **Mainsail port** (default `81`): the port Mainsail listens on.
-- **Hide unused tool buttons** (default `off`): kept for the coming tool button snap-in; it changes
-  nothing in this version.
+- **Hide unused tool buttons** (default `off`): on, the Extruder panel shows one button per lane the
+  printer actually has, instead of all 32 the firmware keeps room for. Reload the page after
+  changing this.
 
 ## Access
 

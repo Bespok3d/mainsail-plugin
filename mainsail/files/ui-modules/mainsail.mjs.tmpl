@@ -1,0 +1,105 @@
+// SPDX-FileCopyrightText: Copyright (C) 2026 unlucio and the Bespok3d contributors
+// SPDX-License-Identifier: GPL-3.0-only
+// Bespok3d's own changes to Mainsail.
+//
+// The U1 keeps room for 32 logical tools and registers a T0 to T31 gcode macro for every one of
+// them, plus a saved T0.10001 style macro next to each, so the Extruder panel lists far more tool
+// buttons than a printer with 4 lanes has. With the setting on, a saved macro and a tool whose
+// number is past the printer's own extruder count are dropped from the panel. Nothing else
+// changes: the tools are still there and a macro can still call them.
+//
+// The daemon writes the setting's value into this file when it places it.
+const HIDE_UNUSED_TOOLS = '$MAINSAIL_HIDE_VIRTUAL_TOOLS' === 'on'
+
+const EXTRUDER_KEY = /^extruder\d{0,2}$/
+const TOOL_COMMAND = /^T\d+$/i
+const TOOL_ROWS_COMPUTED = Object.freeze(['rows', 'toolchangeMacros'])
+
+export default {
+  id: 'bespok3d-mainsail',
+  title: 'Bespok3d for Mainsail',
+  capabilities: [],
+  uis: ['mainsail'],
+  setup (api) {
+    if (!HIDE_UNUSED_TOOLS) return
+    const context = { api, keptToolRows: new WeakMap() }
+    api.patchTile('extruder', ownPanel => withLanesOnlyToolRows(context, componentConstructor(api.vue, ownPanel)))
+  }
+}
+
+function componentConstructor (vue, component) {
+  return typeof component === 'function' ? component : vue.extend(component)
+}
+
+// Mainsail's Extruder panel draws its tool rows by handing Vue the component itself, not a
+// registered name, so the panel's render swaps that component, as it is drawn, for a copy.
+function withLanesOnlyToolRows (context, extruderPanel) {
+  if (!extruderPanel.options.render) throw new Error("Mainsail's Extruder panel no longer has a render")
+  return extruderPanel.extend({
+    render: renderWithKeptTools,
+    toolButtons: { context, ownPanel: extruderPanel }
+  })
+}
+
+// Vue hands a component's own options to its instances, so the render finds what it needs there.
+function renderWithKeptTools (createElement) {
+  const { context, ownPanel } = this.$options.toolButtons
+  const tree = ownPanel.options.render.call(this, createElement)
+  visitVnodes(tree, vnode => swapToolRows(vnode, context))
+  return tree
+}
+
+function visitVnodes (vnode, visit) {
+  if (!vnode || typeof vnode !== 'object') return
+  visit(vnode)
+  ;(vnode.children ?? []).forEach(child => visitVnodes(child, visit))
+  ;(vnode.componentOptions?.children ?? []).forEach(child => visitVnodes(child, visit))
+}
+
+// The vnodes were just made by this render and are thrown away after it, so changing them in
+// place is how a render function reshapes its own output. The tool rows are known by the computed
+// values they own, which Mainsail does not rename when it is minified.
+function swapToolRows (vnode, context) {
+  const ownComponent = vnode.componentOptions?.Ctor
+  if (!ownComponent || !ownsComputed(ownComponent, TOOL_ROWS_COMPUTED)) return
+  vnode.componentOptions.Ctor = keptToolRows(ownComponent, context)
+}
+
+function ownsComputed (component, computedNames) {
+  const computed = component.options?.computed ?? {}
+  return computedNames.every(name => name in computed)
+}
+
+// The copy is made once, so each redraw hands Vue the same constructor and the tool rows are
+// updated in place instead of being thrown away and built again.
+function keptToolRows (ownToolRows, context) {
+  const known = context.keptToolRows.get(ownToolRows)
+  if (known) return known
+  const kept = ownToolRows.extend({
+    computed: { toolchangeMacros: keptToolchangeMacros },
+    toolButtons: { api: context.api, ownToolList: computedGetter(ownToolRows, 'toolchangeMacros') }
+  })
+  context.keptToolRows.set(ownToolRows, kept)
+  return kept
+}
+
+function computedGetter (component, name) {
+  const computed = component.options.computed[name]
+  return typeof computed === 'function' ? computed : computed.get
+}
+
+function keptToolchangeMacros () {
+  const { api, ownToolList } = this.$options.toolButtons
+  const lanes = lanesOnPrinter(api.printer)
+  return ownToolList.call(this).filter(command => keepsToolButton(command, lanes))
+}
+
+function lanesOnPrinter (printer) {
+  return Object.keys(printer ?? {}).filter(key => EXTRUDER_KEY.test(key)).length
+}
+
+// A printer that reports no extruder yet has not finished connecting, so every tool is kept.
+function keepsToolButton (command, lanes) {
+  if (lanes === 0) return true
+  return TOOL_COMMAND.test(command) && Number(command.substring(1)) < lanes
+}

@@ -36,7 +36,7 @@
       },
       {
         "name": "MAINSAIL_HIDE_VIRTUAL_TOOLS",
-        "description": "Kept for the coming tool button snap-in; it changes nothing in this version: on or off.",
+        "description": "Leave the tool buttons the printer has no lane for out of the Extruder panel: on or off.",
         "required": false,
         "default": "off"
       }
@@ -61,7 +61,7 @@
         "on"
       ],
       "default": "off",
-      "hint": "Kept for the coming tool button snap-in; it changes nothing in this version.",
+      "hint": "Off by default. On, the Extruder panel shows one button per lane the printer actually has, instead of all 32 the firmware keeps room for and the saved copy the printer keeps of each. The tools are still there and a macro can still call them. Reload the page after changing this.",
       "userEditable": true,
       "scope": "printer"
     }
@@ -69,7 +69,8 @@
   "permissions": [
     "nginx.server",
     "web-location",
-    "restart"
+    "restart",
+    "ui-module"
   ],
   "install": {
     "dirs": [],
@@ -93,6 +94,12 @@
         "class": "web-location",
         "src": "files/etc/nginx/locations/mainsail-ui-modules.conf.tmpl",
         "name": "mainsail-ui-modules.conf",
+        "render": true
+      },
+      {
+        "class": "ui-module",
+        "src": "files/ui-modules/mainsail.mjs.tmpl",
+        "name": "mainsail.mjs",
         "render": true
       }
     ]
