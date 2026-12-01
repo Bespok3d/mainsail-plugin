@@ -2,8 +2,8 @@
 # SPDX-FileCopyrightText: Copyright (C) 2026 unlucio and the Bespok3d contributors
 # SPDX-License-Identifier: GPL-3.0-only
 # This plugin's own gate: it must pass from this repo's root, with no sibling repo cloned except
-# lib_bespok3d. This repo ships config, assets, shell and its own snap-in, so its gate is the
-# shared detectors plus the snap-in's node tests.
+# lib_bespok3d. This repo ships config, assets, shell and its own ui-plugin, so its gate is the
+# shared detectors plus the ui-plugin's node tests.
 set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -58,7 +58,7 @@ run_check "plugin endpoints" \
 run_check "port rule" \
     bash "$REPO_ROOT/scripts/test-port-rule.sh" "$mainsail_dir"
 
-run_check "Bespok3d snap-in" node --test "$REPO_ROOT/mainsail/tests/ui-module.test.mjs"
+run_check "Bespok3d ui-plugin" node --test "$REPO_ROOT/mainsail/tests/ui-module.test.mjs"
 run_check "spool picker refresh" bash "$REPO_ROOT/scripts/test-spool-picker-refresh.sh" "$REPO_ROOT/mainsail"
 
 gate_summary || exit 1

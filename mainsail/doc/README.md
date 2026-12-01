@@ -10,13 +10,13 @@ alongside Fluidd, on a port you choose.
 - Set the port to 80 to make Mainsail primary; Fluidd then moves to 81 automatically. Move
   Mainsail off 80 again and Fluidd goes back to it: whichever interface is set to 80 holds it,
   the other one is on 81.
-- Snap-ins: add-ons that other Bespok3d plugins put into Mainsail. They are listed under
-  **Settings > Snap-ins**, where each one can be turned off.
+- UI plugins: add-ons that other Bespok3d plugins put into Mainsail. They are listed under
+  **Settings > UI plugins**, where each one can be turned off.
 
-This version is built with switchboard, the piece that loads snap-ins. The Bespok3d changes the
-earlier versions carried come back as snap-ins. This plugin's own snap-in hides the unused tool
+This version is built with switchboard, the piece that loads UI plugins. The Bespok3d changes the
+earlier versions carried come back as UI plugins. This plugin's own UI plugin hides the unused tool
 buttons; the Spoolman helper plugin brings the Spoolman buttons and the lane weight box rule.
-Mainsail's own spool picker reads Spoolman again each time it opens, so it needs no snap-in. The
+Mainsail's own spool picker reads Spoolman again each time it opens, so it needs no UI plugin. The
 lane bar, the spool bars and multi colour spools come back in coming versions.
 
 ## Configuration

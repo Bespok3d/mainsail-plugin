@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # A spool added in Spoolman while the page is open has to show in the lane's spool picker without
 # reloading the page. Mainsail's own spool chooser reads Spoolman again each time it opens, so no
-# snap-in does it in Mainsail. This runs against the bundle this plugin actually ships and proves
+# ui-plugin does it in Mainsail. This runs against the bundle this plugin actually ships and proves
 # the chooser still reads Spoolman as it opens, and that the lane's spool button does not read it a
 # second time.
 #

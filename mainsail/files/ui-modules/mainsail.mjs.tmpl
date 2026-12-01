@@ -20,7 +20,7 @@ export default {
   title: 'Bespok3d for Mainsail',
   capabilities: [],
   uis: ['mainsail'],
-  setup (api) {
+  onMount (api) {
     if (!HIDE_UNUSED_TOOLS) return
     const context = { api, keptToolRows: new WeakMap() }
     api.patchTile('extruder', ownPanel => withLanesOnlyToolRows(context, componentConstructor(api.vue, ownPanel)))

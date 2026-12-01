@@ -4,7 +4,7 @@
   "version": "0.2.0-pre",
   "sw_version": "2.19.0",
   "author": "bespoked",
-  "description": "Installs Mainsail v2.19.0, built with switchboard so other Bespok3d plugins can add snap-ins to it, as a second web frontend. Runs on port 81 by default so Fluidd stays on port 80. Set port 80 to make Mainsail primary; Fluidd shifts to 81 automatically.",
+  "description": "Installs Mainsail v2.19.0, built with switchboard so other Bespok3d plugins can add UI plugins to it, as a second web frontend. Runs on port 81 by default so Fluidd stays on port 80. Set port 80 to make Mainsail primary; Fluidd shifts to 81 automatically.",
   "tagline": "Mainsail web interface alongside Fluidd, on your chosen port.",
   "category": "ui",
   "channel": "stable",
