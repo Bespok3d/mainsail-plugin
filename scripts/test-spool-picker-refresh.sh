@@ -19,10 +19,10 @@ PLUGIN_DIR="${1:?usage: test-spool-picker-refresh.sh <plugin-dir>}"
 # shellcheck disable=SC2016 # the backticks and $store are JavaScript in the bundle, not shell
 CHOOSER_READS_SPOOLMAN='refresh(){this.$store.dispatch(`server/spoolman/refreshSpools`)}close(){this.showDialog=!1}refreshSpools(){this.$store.dispatch(`server/spoolman/refreshSpools`)}customFilter(e,t,n){var r;if(t.trim().startsWith(`web+spoolman:s-`))'
 # shellcheck disable=SC2016 # the backticks are a JavaScript string literal in the bundle, not shell
-CHOOSER_READS_SPOOLMAN_AS_IT_OPENS='onShowDialogChanged(e){e&&(this.refresh(),this.search=``)}};U([rt({type:Boolean})],D_.prototype,`showDialog`,void 0),U([R({required:!1,default:null})],D_.prototype,`tool`,void 0),U([R({required:!1,default:null})],D_.prototype,`afcLane`,void 0),U([R({required:!1,default:!0})],D_.prototype,`setActiveSpool`,void 0),U([B(`showDialog`)],D_.prototype,`onShowDialogChanged`,null)'
+CHOOSER_READS_SPOOLMAN_AS_IT_OPENS='onShowDialogChanged(e){e&&(this.refresh(),this.search=``)}};U([rt({type:Boolean})],G_.prototype,`showDialog`,void 0),U([R({required:!1,default:null})],G_.prototype,`tool`,void 0),U([R({required:!1,default:null})],G_.prototype,`afcLane`,void 0),U([R({required:!1,default:!0})],G_.prototype,`setActiveSpool`,void 0),U([B(`showDialog`)],G_.prototype,`onShowDialogChanged`,null)'
 SPOOL_LIST_READ='server/spoolman/refreshSpools'
-LANE_PICKER_IS_THE_CHOOSER='var O_=W(D_,'
-LANE_KEEPS_THE_CHOOSER_DRAWN='e._v(e._s(e.spoolWeightsOutput))])])]),e.afcExistsSpoolman?t(O_,{attrs:{"afc-lane":e.name},model:{value:e.showSpoolmanDialog,callback:function(t){e.showSpoolmanDialog=t}'
+LANE_PICKER_IS_THE_CHOOSER='var K_=W(G_,'
+LANE_KEEPS_THE_CHOOSER_DRAWN='e._v(e._s(e.spoolWeightsOutput))])])]),e.afcExistsSpoolman?t(K_,{attrs:{"afc-lane":e.name},model:{value:e.showSpoolmanDialog,callback:function(t){e.showSpoolmanDialog=t}'
 LANE_SPOOL_BUTTON_ONLY_OPENS_PICKER='onFilamentClick(){if(this.afcExistsSpoolman){this.showSpoolmanDialog=!0;return}'
 
 # The chunk name carries upstream's content hash, so it is found by its stable prefix. A stale
