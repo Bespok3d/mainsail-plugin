@@ -4,6 +4,7 @@
   "version": "0.2.0-pre",
   "sw_version": "2.19.0",
   "author": "bespoked",
+  "min_daemon_version": "0.16.0",
   "description": "Installs Mainsail v2.19.0, built with switchboard so other Bespok3d plugins can add UI plugins to it, as a second web frontend. Runs on port 81 by default so Fluidd stays on port 80. Set port 80 to make Mainsail primary; Fluidd shifts to 81 automatically.",
   "tagline": "Mainsail web interface alongside Fluidd, on your chosen port.",
   "category": "ui",
@@ -68,7 +69,6 @@
   ],
   "permissions": [
     "nginx.server",
-    "web-location",
     "restart",
     "ui-module"
   ],
@@ -86,16 +86,9 @@
       "sh $BESPOK3D_PLUGINS/mainsail/files/etc/init.d/s90mainsail start $MAINSAIL_PORT"
     ],
     "restart": [
-      "klipper",
-      "web"
+      "klipper"
     ],
     "place": [
-      {
-        "class": "web-location",
-        "src": "files/etc/nginx/locations/mainsail-ui-modules.conf.tmpl",
-        "name": "mainsail-ui-modules.conf",
-        "render": true
-      },
       {
         "class": "ui-module",
         "src": "files/ui-modules/mainsail.mjs.tmpl",

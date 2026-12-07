@@ -14,8 +14,8 @@ const SETTING_PLACEHOLDER = '$MAINSAIL_HIDE_VIRTUAL_TOOLS'
 const PLACEHOLDER = /\$([A-Z][A-Z0-9_]*)/g
 
 const FOUR_LANES = { extruder: {}, extruder1: {}, extruder2: {}, extruder3: {}, heater_bed: {} }
-const U1_TOOLS = Array.from({ length: 32 }, (unused, toolNumber) => `T${toolNumber}`)
-const U1_TOOL_MACROS = [...U1_TOOLS, ...U1_TOOLS.map(tool => `${tool}.10001`)]
+const PRINT_TOOLS = Array.from({ length: 32 }, (unused, toolNumber) => `T${toolNumber}`)
+const PRINT_TOOL_MACROS = [...PRINT_TOOLS, ...PRINT_TOOLS.map(tool => `${tool}.10001`)]
 
 async function uiPluginWithSetting (hideUnusedTools) {
   const placed = TEMPLATE.replace(SETTING_PLACEHOLDER, hideUnusedTools)
@@ -55,7 +55,7 @@ function toolRows (toolMacros) {
 // The panel draws its tool rows and its settings menu inside Mainsail's own panel frame.
 function mainsailExtruderPanel (ownToolRows, panelSettings) {
   return fakeComponent({
-    computed: { toolchangeMacros: { get: () => U1_TOOL_MACROS } },
+    computed: { toolchangeMacros: { get: () => PRINT_TOOL_MACROS } },
     render: () => componentVnode(fakeComponent({ name: 'Panel' }), [componentVnode(ownToolRows), componentVnode(panelSettings)])
   })
 }
@@ -88,25 +88,25 @@ test('the setting on patches the Extruder panel', async () => {
 })
 
 test('a printer with four lanes keeps the tool buttons T0 to T3 and drops the saved macros', async () => {
-  const panel = await patchedPanel(FOUR_LANES, mainsailExtruderPanel(toolRows(U1_TOOL_MACROS), fakeComponent({})))
+  const panel = await patchedPanel(FOUR_LANES, mainsailExtruderPanel(toolRows(PRINT_TOOL_MACROS), fakeComponent({})))
   const [keptToolRows] = drawnChildren(panel)
   assert.deepEqual(toolsShownBy(keptToolRows), ['T0', 'T1', 'T2', 'T3'])
 })
 
 test('a printer that reports no extruder keeps every tool button', async () => {
-  const panel = await patchedPanel({ heater_bed: {} }, mainsailExtruderPanel(toolRows(U1_TOOL_MACROS), fakeComponent({})))
+  const panel = await patchedPanel({ heater_bed: {} }, mainsailExtruderPanel(toolRows(PRINT_TOOL_MACROS), fakeComponent({})))
   const [keptToolRows] = drawnChildren(panel)
-  assert.equal(toolsShownBy(keptToolRows).length, U1_TOOL_MACROS.length)
+  assert.equal(toolsShownBy(keptToolRows).length, PRINT_TOOL_MACROS.length)
 })
 
 test('each redraw hands Vue the same tool rows copy', async () => {
-  const panel = await patchedPanel(FOUR_LANES, mainsailExtruderPanel(toolRows(U1_TOOL_MACROS), fakeComponent({})))
+  const panel = await patchedPanel(FOUR_LANES, mainsailExtruderPanel(toolRows(PRINT_TOOL_MACROS), fakeComponent({})))
   assert.equal(drawnChildren(panel)[0], drawnChildren(panel)[0])
 })
 
 test('the panel still draws its other parts as Mainsail made them', async () => {
   const panelSettings = fakeComponent({ computed: { showTools: { get: () => true } } })
-  const ownToolRows = toolRows(U1_TOOL_MACROS)
+  const ownToolRows = toolRows(PRINT_TOOL_MACROS)
   const panel = await patchedPanel(FOUR_LANES, mainsailExtruderPanel(ownToolRows, panelSettings))
   const [keptToolRows, drawnSettings] = drawnChildren(panel)
   assert.notEqual(keptToolRows, ownToolRows)
@@ -114,7 +114,7 @@ test('the panel still draws its other parts as Mainsail made them', async () => 
 })
 
 test('an Extruder panel Mainsail passes as options is patched too', async () => {
-  const panel = await patchedPanel(FOUR_LANES, mainsailExtruderPanel(toolRows(U1_TOOL_MACROS), fakeComponent({})).options)
+  const panel = await patchedPanel(FOUR_LANES, mainsailExtruderPanel(toolRows(PRINT_TOOL_MACROS), fakeComponent({})).options)
   const [keptToolRows] = drawnChildren(panel)
   assert.deepEqual(toolsShownBy(keptToolRows), ['T0', 'T1', 'T2', 'T3'])
 })
