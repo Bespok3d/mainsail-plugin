@@ -41,11 +41,11 @@ rebuild, or a built file edited by hand, fails it.
 
 ## Build locally
 
-Needs Node.js 20+. Builds run through the shared `Bespok3d/b3-builder` tool:
+Needs Node.js 20+. Builds run through the shared `@bespok3d/builder` tool:
 
 ```sh
-npm install github:Bespok3d/b3-builder
-npx b3-builder build --source ./mainsail --atom-repo Bespok3d/mainsail-plugin
+npm install -g @bespok3d/builder
+b3-builder build --source ./mainsail --atom-repo Bespok3d/mainsail-plugin
 # -> dist/mainsail-<ver>.b3 + dist/mainsail.atom.json
 ```
 
