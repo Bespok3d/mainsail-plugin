@@ -56,6 +56,7 @@ run_check "port rule" \
     bash "$REPO_ROOT/scripts/test-port-rule.sh" "$mainsail_dir"
 
 run_check "Bespok3d ui-plugin" node --test "$REPO_ROOT/mainsail/tests/ui-module.test.mjs"
+run_check "permission list" node --test "$REPO_ROOT/mainsail/tests/permissions.test.mjs"
 run_check "spool picker refresh" bash "$REPO_ROOT/scripts/test-spool-picker-refresh.sh" "$REPO_ROOT/mainsail"
 
 gate_summary || exit 1
