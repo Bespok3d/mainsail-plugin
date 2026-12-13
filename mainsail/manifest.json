@@ -70,7 +70,6 @@
   "permissions": [
     "klipper-config",
     "managed-service",
-    "nginx.server",
     "restart",
     "ui-module"
   ],

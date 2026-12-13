@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs'
 
 const MANIFEST = JSON.parse(readFileSync(new URL('../manifest.json', import.meta.url), 'utf8'))
 const KLIPPER_CONFIG_FOLDER = '$BESPOK3D_KLIPPER/'
+const NEEDED_PERMISSIONS = ['klipper-config', 'managed-service', 'restart', 'ui-module']
 const OWN_SERVICE_SCRIPT = 'sh $BESPOK3D_PLUGINS/mainsail/files/etc/init.d/s90mainsail '
 
 function linksIntoKlipperConfig (link) {
@@ -26,4 +27,8 @@ test('the link into Klipper config is on the permission list', () => {
 test('starting and stopping its own service is on the permission list', () => {
   assert.ok([...MANIFEST.install.start, ...MANIFEST.stop].some(runsOwnService))
   assert.ok(MANIFEST.permissions.includes('managed-service'))
+})
+
+test('the permission list holds only what the plugin does', () => {
+  assert.deepEqual(MANIFEST.permissions, NEEDED_PERMISSIONS)
 })
